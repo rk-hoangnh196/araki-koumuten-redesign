@@ -10,7 +10,7 @@ Trang gốc: https://k-araki.co.jp/
 
 ## Điểm nổi bật
 
-- **Header và menu theo Pembe:** logo các viên gạch xếp thành khối (lấy ý tưởng từ logo theme Mink, vẽ lại với gạch dẹt hơn) kèm chữ ARAKI / KOUMUTEN. Menu chữ in hoa: khi hover, một vạch dọc chạy từ mép trên xuống, mũi tên ▸ xoay 90°, submenu nền xanh rêu trượt lên; mục con khi hover thì đổi màu cam đất và có vạch ngang. Nút "···" mở panel bên phải.
+- **Header và menu theo Pembe:** logo là bản vẽ nét một ngôi nhà hai tầng (nét mảnh, thẳng, góc vuông, cùng tinh thần với hình vẽ ở phần GET IN TOUCH) kèm chữ ARAKI / KOUMUTEN. Menu chữ in hoa: khi hover, một vạch dọc chạy từ mép trên xuống, mũi tên ▸ xoay 90°, submenu nền xanh rêu trượt lên; mục con khi hover thì đổi màu cam đất và có vạch ngang. Nút "···" mở panel bên phải.
 - **Nút và mũi tên:** nút bo tròn có đốm cam nhạt nảy từ góc vào giữa khi hover; mũi tên tròn nở thành viên thuốc "READ MORE →".
 - **Hero:** ảnh xếp kiểu collage quanh tiêu đề tiếng Anh kiểu Bona Nova (WE BUILD HOMES THAT BUILD HAPPINESS) và chữ viết tay "Since 1968" tự viết ra.
 - **Công trình đã làm (theo khối "Inspired by Modern Living" của theme Luma):** tên công trình chữ lớn xếp so le, mục chưa chọn màu xám nhạt. Khi hover, mục đó chuyển đen và ảnh nghiêng bên phải đổi theo, kèm tên tiếng Nhật. Nút VIEW ALL WORKS mở thêm công trình; bấm vào một công trình để xem chi tiết, có nút chuyển trước/sau.
