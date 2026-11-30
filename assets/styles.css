@@ -334,7 +334,7 @@ svg { flex: none; }
 .crew__note { margin-top: 50px; text-align: center; color: var(--ink-soft); font-size: 14px; }
 
 /* ---------- feedback (Pembe testimonials) ---------- */
-.voice { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: 740px; }
+.voice { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: 740px; overflow-x: clip; }
 .voice__pic { position: relative; overflow: hidden; }
 .voice__stack { position: absolute; inset: -8% 0; }
 .voice__stack img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.07); transition: opacity 1.1s var(--ease), transform 1.8s var(--ease); }
