@@ -11,7 +11,7 @@
 <meta property="og:title" content="荒木工務店 — Redesign Concept">
 <meta property="og:description" content="いえづくりは、幸せづくり。千葉県柏市の地域工務店のウェブサイト再構成コンセプト（非公式）。">
 <meta property="og:type" content="website">
-<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bona+Nova:ital,wght@0,400;0,700;1,400&family=Herr+Von+Muellerhoff&family=Jost:wght@400;500&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -22,6 +22,7 @@
 <a class="skip" href="#main">本文へスキップ</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo-mark" viewBox="0 0 48 48"><path d="M8.46 37.10 22.13 45.00 39.54 34.95 39.54 17.72 M8.46 37.10 8.46 19.87 M22.13 45.00 22.13 27.77 M8.46 19.87 15.30 13.05 32.70 3.00 39.54 17.72 22.13 27.77 8.46 19.87 M22.13 27.77 15.30 13.05 M17.41 42.27 17.41 33.66 13.18 31.22 13.18 39.83 M29.45 31.30 34.42 28.43 34.42 22.97 29.45 25.85 29.45 31.30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></symbol>
   <symbol id="i-tri" viewBox="0 0 8 8"><path d="M1.5 0.5 7 4 1.5 7.5Z" fill="currentColor"/></symbol>
   <symbol id="i-tel" viewBox="0 0 24 24"><path d="M6.6 3.5 9 3l1.6 4.3-2 1.4a11 11 0 0 0 6.7 6.7l1.4-2L21 15l-.5 2.4A2.4 2.4 0 0 1 18 19.4 15.4 15.4 0 0 1 4.6 6a2.4 2.4 0 0 1 2-2.5Z" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
@@ -33,7 +34,7 @@
 <!-- HEADER -->
 <header class="hdr" id="hdr">
   <a class="logo" href="#top" aria-label="株式会社荒木工務店 トップへ">
-    <span class="logo__mark" aria-hidden="true"></span>
+    <svg class="logo__mark" aria-hidden="true"><use href="#logo-mark"/></svg>
     <span class="logo__txt" lang="en">ARAKI<br>KOUMUTEN</span>
   </a>
   <nav class="gnav" aria-label="メインメニュー">
@@ -69,7 +70,7 @@
   <div class="panel__bg" data-close></div>
   <aside class="panel__box" role="dialog" aria-modal="true" aria-label="メニュー">
     <button class="panel__close" data-close aria-label="メニューを閉じる"></button>
-    <a class="logo logo--light panel__logo" href="#top"><span class="logo__mark" aria-hidden="true"></span><span class="logo__txt" lang="en">ARAKI<br>KOUMUTEN</span></a>
+    <a class="logo logo--light panel__logo" href="#top"><svg class="logo__mark" aria-hidden="true"><use href="#logo-mark"/></svg><span class="logo__txt" lang="en">ARAKI<br>KOUMUTEN</span></a>
     <p class="panel__ttl" lang="en">LET'S BUILD<br>YOUR HOME<br>TOGETHER</p>
     <ul class="panel__nav">
       <li><a href="#about"><span>01</span>私たちについて</a></li>
@@ -445,7 +446,7 @@
 <footer class="ftr">
   <div class="wrap ftr__grid">
     <div>
-      <a class="logo logo--light" href="#top"><span class="logo__mark" aria-hidden="true"></span><span class="logo__txt" lang="en">ARAKI<br>KOUMUTEN</span></a>
+      <a class="logo logo--light" href="#top"><svg class="logo__mark" aria-hidden="true"><use href="#logo-mark"/></svg><span class="logo__txt" lang="en">ARAKI<br>KOUMUTEN</span></a>
       <p class="ftr__copy" lang="en">BUILDING HOMES,<br>BUILDING HAPPINESS</p>
       <p class="ftr__ja">株式会社荒木工務店 — いえづくりは、幸せづくり。</p>
     </div>
