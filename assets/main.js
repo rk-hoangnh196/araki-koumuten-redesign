@@ -16,9 +16,16 @@
   const mcta = $('#mcta');
   const hero = $('.hero');
   const contact = $('#contact');
+  const totop = $('#totop');
+  const spyLinks = $$('.gnav [data-spy]');
+  const spySecs = $$('main section[id]');
   const onScroll = () => {
     const y = scrollY;
     hdr.classList.toggle('is-stuck', y > 40);
+    totop.classList.toggle('show', y > innerHeight * 1.2);
+    let cur = 'top';
+    spySecs.forEach(sec => { if (sec.getBoundingClientRect().top < innerHeight * .4) cur = sec.id; });
+    spyLinks.forEach(a => a.classList.toggle('is-cur', a.dataset.spy.split(' ').includes(cur)));
     const pastHero = y > hero.offsetHeight * .7;
     const nearForm = contact.getBoundingClientRect().top < innerHeight * .9;
     mcta.classList.toggle('show', pastHero && !nearForm);
@@ -109,30 +116,29 @@
 
   /* ---------- works: data, filter, floating preview, modal ---------- */
   const WORKS = [
-    { cat: 'NEW HOUSE — 注文住宅', ttl: '在来モダンの平屋', spec: '木造平屋 45坪', txt: ['「光と風、森林浴を自然により近く」を追求した住空間です。', 'バリアフリー、高気密・高断熱、蓄熱床暖房、遮熱シートなど、省エネルギー化につながる建材を多数ご提案し、採用いただきました。'] },
-    { cat: 'NEW BUILD — 新築', ttl: '耐震を重視した研究所', spec: 'S造3階 88.72坪', txt: ['重量鉄骨造ならではの、耐震性を重視した建物です。', '精密なコンピューター計測器が多いため、微粉・微振動・電気系統などについて細心のお打ち合わせと施工を行いました。'] },
-    { cat: 'NEW BUILD — 新築', ttl: '大空間のお弁当工場', spec: 'S造2階 280坪', txt: ['130帖の大空間と広い開口を何室も必要とした建物です。', '水・湯・蒸気・油を大量に使うため、床の水勾配や排水溝、お弁当づくりの動線、保健衛生法・消防法に関するお打ち合わせが大切なポイントになりました。'] },
-    { cat: 'RENOVATION — リフォーム', ttl: 'マンションのキッチン', spec: '水廻りリフォーム / DK 6帖', txt: ['公団・マンションのDK6帖で、システムキッチンを交換したリフォーム工事です。', '「調理スペースを維持したい」「収納を多く取りたい」「すっきり明るく、掃除しやすく」というご要望に、ロング吊り戸棚仕様のスライドタイプで応えました。'] },
-    { cat: 'RENOVATION — リフォーム', ttl: '介護のための手すり', spec: '介護住宅改修（各市町村 助成金1割負担型）', txt: ['千葉県・茨城県で数多く施工させていただいている工事です。', 'ご利用になる方ごとに条件が微妙に違うため、ケアマネージャーやご家族も交えて、何度もお打ち合わせを重ねました。'] },
-    { cat: 'RENOVATION — リフォーム', ttl: '築28年の外装塗り替え', spec: 'PC造2階 / 外壁・屋上', txt: ['PC造の建物は、コンクリート表面の防水保護膜を約10年ごとに塗り替えることをおすすめしています。屋根シート防水の張り替えは20年、シーリングの打ち替えは30年が目安です。', 'もともと耐久性のある建物だからこそ、定期的な外部メンテナンスで性能を保ちましょう。'] },
-    { cat: 'RENOVATION — リフォーム', ttl: '築35年の家を再生', spec: '在来木造2階 / 改修工事', txt: ['老朽化した建物でしたが、お客様の想いがこもった家。住める状態での再生リフォームが可能かどうか、構造耐震診断調査で判断することにしました。'] },
-    { cat: 'RENOVATION — リフォーム', ttl: '30年目の大規模改修', spec: 'PC造2階 / 大規模改修＋木造2階建増築', txt: ['決め手は、水廻りの住宅設備の寿命、体力の変化に合わせたバリアフリー、そして趣味を楽しめる多目的な空間が欲しいというご要望でした。', '多彩な趣味と、将来の暮らしの変化にも対応できる住まいになりました。'] },
-    { cat: 'RENOVATION — リフォーム', ttl: '家族が集まる増築', spec: '在来木造平屋 4坪', txt: ['ご家族が増えることになり、お部屋の増築をご依頼いただきました。', '既存のDK（6帖）と洋間をつなげて14帖の広い一室に。家族全員が集まれる、にぎやかで素敵な空間になりました。'] },
-    { cat: 'RENOVATION — リフォーム', ttl: '屋根のカバー工法', spec: '屋根 / 増し葺き', txt: ['化粧スレート屋根の破損・劣化に対し、コストを抑えたカバー工法（増し葺き）で対応した施工例です。', '鋼板系の中でも断熱性に優れた屋根材を採用しています。'] },
-    { cat: 'EXTERIOR — エクステリア', ttl: '傾斜地のカーポート', spec: 'カーポート', txt: ['スマートな形状のカーポートの施工例です。', '建物前面の道路が傾斜しているため、有効高さを確保できるよう1本ロング柱仕様で対応しました。'] },
+    { cat: 'NEW HOUSE — 注文住宅', ttl: 'Modern Hiraya', ja: '在来モダンの平屋', spec: '木造平屋 45坪', txt: ['「光と風、森林浴を自然により近く」を追求した住空間です。', 'バリアフリー、高気密・高断熱、蓄熱床暖房、遮熱シートなど、省エネルギー化につながる建材を多数ご提案し、採用いただきました。'] },
+    { cat: 'NEW BUILD — 新築', ttl: 'Seismic Laboratory', ja: '耐震を重視した研究所', spec: 'S造3階 88.72坪', txt: ['重量鉄骨造ならではの、耐震性を重視した建物です。', '精密なコンピューター計測器が多いため、微粉・微振動・電気系統などについて細心のお打ち合わせと施工を行いました。'] },
+    { cat: 'NEW BUILD — 新築', ttl: 'Bento Factory', ja: '大空間のお弁当工場', spec: 'S造2階 280坪', txt: ['130帖の大空間と広い開口を何室も必要とした建物です。', '水・湯・蒸気・油を大量に使うため、床の水勾配や排水溝、お弁当づくりの動線、保健衛生法・消防法に関するお打ち合わせが大切なポイントになりました。'] },
+    { cat: 'RENOVATION — リフォーム', ttl: 'Apartment Kitchen', ja: 'マンションのキッチン', spec: '水廻りリフォーム / DK 6帖', txt: ['公団・マンションのDK6帖で、システムキッチンを交換したリフォーム工事です。', '「調理スペースを維持したい」「収納を多く取りたい」「すっきり明るく、掃除しやすく」というご要望に、ロング吊り戸棚仕様のスライドタイプで応えました。'] },
+    { cat: 'RENOVATION — リフォーム', ttl: 'Care Handrails', ja: '介護のための手すり', spec: '介護住宅改修（各市町村 助成金1割負担型）', txt: ['千葉県・茨城県で数多く施工させていただいている工事です。', 'ご利用になる方ごとに条件が微妙に違うため、ケアマネージャーやご家族も交えて、何度もお打ち合わせを重ねました。'] },
+    { cat: 'RENOVATION — リフォーム', ttl: 'Fresh Facade', ja: '築28年の外装塗り替え', spec: 'PC造2階 / 外壁・屋上', txt: ['PC造の建物は、コンクリート表面の防水保護膜を約10年ごとに塗り替えることをおすすめしています。屋根シート防水の張り替えは20年、シーリングの打ち替えは30年が目安です。', 'もともと耐久性のある建物だからこそ、定期的な外部メンテナンスで性能を保ちましょう。'] },
+    { cat: 'RENOVATION — リフォーム', ttl: 'House Revival', ja: '築35年の家を再生', spec: '在来木造2階 / 改修工事', txt: ['老朽化した建物でしたが、お客様の想いがこもった家。住める状態での再生リフォームが可能かどうか、構造耐震診断調査で判断することにしました。'] },
+    { cat: 'RENOVATION — リフォーム', ttl: 'Thirty Years On', ja: '30年目の大規模改修', spec: 'PC造2階 / 大規模改修＋木造2階建増築', txt: ['決め手は、水廻りの住宅設備の寿命、体力の変化に合わせたバリアフリー、そして趣味を楽しめる多目的な空間が欲しいというご要望でした。', '多彩な趣味と、将来の暮らしの変化にも対応できる住まいになりました。'] },
+    { cat: 'RENOVATION — リフォーム', ttl: 'Family Room', ja: '家族が集まる増築', spec: '在来木造平屋 4坪', txt: ['ご家族が増えることになり、お部屋の増築をご依頼いただきました。', '既存のDK（6帖）と洋間をつなげて14帖の広い一室に。家族全員が集まれる、にぎやかで素敵な空間になりました。'] },
+    { cat: 'RENOVATION — リフォーム', ttl: 'New Roof Cover', ja: '屋根のカバー工法', spec: '屋根 / 増し葺き', txt: ['化粧スレート屋根の破損・劣化に対し、コストを抑えたカバー工法（増し葺き）で対応した施工例です。', '鋼板系の中でも断熱性に優れた屋根材を採用しています。'] },
+    { cat: 'EXTERIOR — エクステリア', ttl: 'Hillside Carport', ja: '傾斜地のカーポート', spec: 'カーポート', txt: ['スマートな形状のカーポートの施工例です。', '建物前面の道路が傾斜しているため、有効高さを確保できるよう1本ロング柱仕様で対応しました。'] },
   ];
   const list = $('#worksList');
   const items = $$('li', list);
-  const filters = $$('.works__filter button');
-  filters.forEach(b => b.addEventListener('click', () => {
-    filters.forEach(x => x.setAttribute('aria-selected', String(x === b)));
-    const f = b.dataset.filter;
-    items.forEach(li => {
-      const on = f === 'all' || li.dataset.cat === f;
-      li.classList.toggle('is-off', !on);
-      if (on) li.classList.add('in');
-    });
-  }));
+  const worksSec = $('#works');
+  const toggle = $('#worksToggle');
+  toggle.addEventListener('click', () => {
+    const all = worksSec.classList.toggle('is-all');
+    toggle.setAttribute('aria-expanded', String(all));
+    $('span', toggle).textContent = all ? 'SHOW LESS' : 'ALL WORKS';
+    if (all) $$('.works__more', list).forEach(li => li.classList.add('in'));
+    else list.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+  });
 
   // floating preview that trails the pointer
   const float = $('#worksFloat');
@@ -161,15 +167,15 @@
   // modal
   const wm = $('#workModal');
   let cur = 0;
-  const visibleIdx = () => items.filter(li => !li.classList.contains('is-off')).map(li => +$('button', li).dataset.work);
+  const visibleIdx = () => WORKS.map((_, i) => i);
   const showWork = (i) => {
     cur = i;
     const w = WORKS[i];
     $('#workImg').src = `assets/img/work-${String(i + 1).padStart(2, '0')}.webp`;
-    $('#workImg').alt = w.ttl;
+    $('#workImg').alt = w.ja;
     $('#workCat').textContent = w.cat;
     $('#workTtl').textContent = w.ttl;
-    $('#workSpec').textContent = w.spec;
+    $('#workSpec').textContent = `${w.ja} ／ ${w.spec}`;
     $('#workTxt').innerHTML = w.txt.map(t => `<p>${t}</p>`).join('');
     const v = visibleIdx();
     $('#workCount').textContent = `${String(v.indexOf(i) + 1).padStart(2, '0')} / ${String(v.length).padStart(2, '0')}`;
@@ -231,6 +237,36 @@
     const b = e.target.closest('button');
     if (b && finePointer.matches && innerWidth >= 1025) setPlace(+b.dataset.i);
   });
+
+  /* ---------- feedback slider ---------- */
+  const vItems = $$('.voice__item');
+  const vDots = $$('#voiceDots button');
+  let vCur = 0, vTimer = 0;
+  const vShow = (i) => {
+    i = (i + vItems.length) % vItems.length;
+    if (i === vCur) return;
+    const prev = vItems[vCur];
+    prev.classList.remove('is-on');
+    prev.classList.add('is-out');
+    setTimeout(() => prev.classList.remove('is-out'), 900);
+    vCur = i;
+    vItems[i].classList.add('is-on');
+    vDots.forEach((d, k) => d.setAttribute('aria-selected', String(k === i)));
+  };
+  const vPlay = () => { clearInterval(vTimer); if (!reduce) vTimer = setInterval(() => vShow(vCur + 1), 6500); };
+  vDots.forEach((d, k) => d.addEventListener('click', () => { vShow(k); vPlay(); }));
+  const vBody = $('.voice__body');
+  vBody.addEventListener('pointerenter', () => clearInterval(vTimer));
+  vBody.addEventListener('pointerleave', vPlay);
+  let vx = null;
+  vBody.addEventListener('touchstart', (e) => { vx = e.touches[0].clientX; }, { passive: true });
+  vBody.addEventListener('touchend', (e) => {
+    if (vx === null) return;
+    const dx = e.changedTouches[0].clientX - vx;
+    if (Math.abs(dx) > 40) { vShow(vCur + (dx < 0 ? 1 : -1)); vPlay(); }
+    vx = null;
+  });
+  vPlay();
 
   /* ---------- contact form (concept: never sends) ---------- */
   const form = $('#form');
