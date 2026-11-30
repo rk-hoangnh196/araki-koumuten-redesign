@@ -17,15 +17,10 @@
   const hero = $('.hero');
   const contact = $('#contact');
   const totop = $('#totop');
-  const spyLinks = $$('.gnav [data-spy]');
-  const spySecs = $$('main section[id]');
   const onScroll = () => {
     const y = scrollY;
     hdr.classList.toggle('is-stuck', y > 40);
     totop.classList.toggle('show', y > innerHeight * 1.2);
-    let cur = 'top';
-    spySecs.forEach(sec => { if (sec.getBoundingClientRect().top < innerHeight * .4) cur = sec.id; });
-    spyLinks.forEach(a => a.classList.toggle('is-cur', a.dataset.spy.split(' ').includes(cur)));
     const pastHero = y > hero.offsetHeight * .7;
     const nearForm = contact.getBoundingClientRect().top < innerHeight * .9;
     mcta.classList.toggle('show', pastHero && !nearForm);
@@ -277,13 +272,12 @@
   const touch = $('#contact');
   const word = $('.touch__word');
   word.innerHTML = [...word.textContent].map((c, i) => c === ' ' ? '<span class="sp"> </span>' : `<span class="ch" style="--i:${i}">${c}</span>`).join('');
-  $$('.touch__sketch .sk-house path').forEach(pth => pth.setAttribute('pathLength', '1'));
   new IntersectionObserver((en, obs) => {
     if (en[0].isIntersecting) { touch.classList.add('in'); obs.disconnect(); }
   }, { threshold: .25 }).observe(touch);
   const tc = $('#touchCursor');
   const big = $('.touch__big');
-  const sketch = $('.touch__sketch svg');
+  const sketch = $('.touch__sketch img');
   big.addEventListener('pointerenter', () => { if (finePointer.matches) tc.classList.add('on'); });
   big.addEventListener('pointerleave', () => tc.classList.remove('on'));
   touch.addEventListener('pointermove', (e) => {

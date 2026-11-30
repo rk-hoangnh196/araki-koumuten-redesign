@@ -11,7 +11,7 @@
 <meta property="og:title" content="荒木工務店 — Redesign Concept">
 <meta property="og:description" content="いえづくりは、幸せづくり。千葉県柏市の地域工務店のウェブサイト再構成コンセプト（非公式）。">
 <meta property="og:type" content="website">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bona+Nova:ital,wght@0,400;0,700;1,400&family=Herr+Von+Muellerhoff&family=Jost:wght@400;500&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -22,7 +22,6 @@
 <a class="skip" href="#main">本文へスキップ</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="logo-mark" viewBox="0 0 48 48"><path d="M24 2 46 24 24 46 2 24Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter"/><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 35.5H19Q17 35.5 17 33.5V23.5H13L22.59 13.91Q24 12.5 25.41 13.91L35 23.5H31V33.5Q31 35.5 29 35.5Z"/><rect x="21.25" y="26.75" width="5.5" height="5.5" rx="1"/></g></symbol>
   <symbol id="i-tri" viewBox="0 0 8 8"><path d="M1.5 0.5 7 4 1.5 7.5Z" fill="currentColor"/></symbol>
   <symbol id="i-tel" viewBox="0 0 24 24"><path d="M6.6 3.5 9 3l1.6 4.3-2 1.4a11 11 0 0 0 6.7 6.7l1.4-2L21 15l-.5 2.4A2.4 2.4 0 0 1 18 19.4 15.4 15.4 0 0 1 4.6 6a2.4 2.4 0 0 1 2-2.5Z" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
@@ -34,13 +33,13 @@
 <!-- HEADER -->
 <header class="hdr" id="hdr">
   <a class="logo" href="#top" aria-label="株式会社荒木工務店 トップへ">
-    <svg class="logo__mark" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <span class="logo__mark" aria-hidden="true"></span>
     <span class="logo__txt" lang="en">ARAKI<br>KOUMUTEN</span>
   </a>
   <nav class="gnav" aria-label="メインメニュー">
     <ul>
-      <li><a href="#top" data-spy="top"><span>HOME</span></a></li>
-      <li class="has-sub"><a href="#service" data-spy="service order reform flow"><span>SERVICES</span><svg class="tri" aria-hidden="true"><use href="#i-tri"/></svg></a>
+      <li><a href="#top"><span>HOME</span></a></li>
+      <li class="has-sub"><a href="#service"><span>SERVICES</span><svg class="tri" aria-hidden="true"><use href="#i-tri"/></svg></a>
         <ul class="sub">
           <li><a href="#service"><span>事業内容</span></a></li>
           <li><a href="#order"><span>注文住宅</span></a></li>
@@ -48,8 +47,8 @@
           <li><a href="#flow"><span>工事の流れ</span></a></li>
         </ul>
       </li>
-      <li><a href="#works" data-spy="works"><span>WORKS</span></a></li>
-      <li class="has-sub"><a href="#about" data-spy="about greeting voice company"><span>COMPANY</span><svg class="tri" aria-hidden="true"><use href="#i-tri"/></svg></a>
+      <li><a href="#works"><span>WORKS</span></a></li>
+      <li class="has-sub"><a href="#about"><span>COMPANY</span><svg class="tri" aria-hidden="true"><use href="#i-tri"/></svg></a>
         <ul class="sub">
           <li><a href="#about"><span>私たちについて</span></a></li>
           <li><a href="#greeting"><span>ごあいさつ</span></a></li>
@@ -57,8 +56,8 @@
           <li><a href="#company"><span>会社概要・沿革</span></a></li>
         </ul>
       </li>
-      <li><a href="#recruit" data-spy="recruit"><span>RECRUIT</span></a></li>
-      <li><a href="#contact" data-spy="contact"><span>CONTACTS</span></a></li>
+      <li><a href="#recruit"><span>RECRUIT</span></a></li>
+      <li><a href="#contact"><span>CONTACTS</span></a></li>
     </ul>
   </nav>
   <a class="hdr__tel" href="tel:0471914832"><svg aria-hidden="true"><use href="#i-tel"/></svg><span>04-7191-4832</span></a>
@@ -70,7 +69,7 @@
   <div class="panel__bg" data-close></div>
   <aside class="panel__box" role="dialog" aria-modal="true" aria-label="メニュー">
     <button class="panel__close" data-close aria-label="メニューを閉じる"></button>
-    <a class="logo logo--light panel__logo" href="#top"><svg class="logo__mark" aria-hidden="true"><use href="#logo-mark"/></svg><span class="logo__txt" lang="en">ARAKI<br>KOUMUTEN</span></a>
+    <a class="logo logo--light panel__logo" href="#top"><span class="logo__mark" aria-hidden="true"></span><span class="logo__txt" lang="en">ARAKI<br>KOUMUTEN</span></a>
     <p class="panel__ttl" lang="en">LET'S BUILD<br>YOUR HOME<br>TOGETHER</p>
     <ul class="panel__nav">
       <li><a href="#about"><span>01</span>私たちについて</a></li>
@@ -428,31 +427,7 @@
 
   <!-- CONTACT (after Mink "Get in touch") -->
   <section class="touch" id="contact">
-    <div class="touch__sketch" aria-hidden="true"><svg viewBox="0 0 800 480" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
-  <g class="sk-guide" opacity=".45" stroke-dasharray="2 5">
-    <path d="M0 300H800"/>
-    <path d="M380 40V440"/>
-    <path d="M-40 211 380 128 780 186"/>
-    <path d="M-40 218 380 150 780 205"/>
-    <path d="M-20 400 380 380 790 351"/>
-    <path d="M95 120V420M670 118V420"/>
-  </g>
-  <g class="sk-house">
-    <path d="M95 171.6 380 128 670 170.6M95 193.6 380 150 670 192.6M95 171.6V193.6M670 170.6V192.6M380 128V150"/>
-    <path d="M380 150V380M120 189.8V358.8M640 188.2V359.7"/>
-    <path d="M120 358.8 380 380 640 359.7"/>
-    <path d="M100 366 380 392 664 368M100 366V372M380 392V399M664 368V374M100 372 380 399 664 374"/>
-    <path d="M440 213 600 227.4 600 308.6 440 310.4Z"/>
-    <path d="M520 220.2V309.6M440 262 600 268"/>
-    <path d="M200 243.2 260 239V370.2L200 365.3Z"/>
-    <path d="M249 302v8"/>
-    <path d="M290 205.6 360 198.2 360 254.5 290 257.8Z"/>
-    <path d="M325 202v54"/>
-    <path d="M160 300 190 296M168 318 198 314" opacity=".6"/>
-    <path d="M470 384c6-22 14-36 22-40 9 6 14 20 16 38M486 386l6-42M500 384l-8-40" opacity=".7"/>
-    <path d="M690 372c4-30 12-52 24-62 12 10 20 32 24 60M714 310v72M702 372h24" opacity=".7"/>
-  </g>
-</svg></div>
+    <div class="touch__sketch" aria-hidden="true"><img src="assets/img/touch-sketch.webp" alt="" width="1154" height="976" loading="lazy"></div>
     <div class="wrap touch__in">
       <p class="touch__eyebrow rv">READY TO BEGIN YOUR HOME? <span>— 家づくりのご相談はお気軽に</span></p>
       <h2 class="touch__ttl rv"><button class="touch__big" data-modal="formModal" aria-label="お問い合わせフォームを開く"><span class="touch__word" lang="en">GET IN TOUCH</span><br><span class="touch__hint">お問い合わせフォームを開く<span class="arrow"></span></span></button></h2>
@@ -470,7 +445,7 @@
 <footer class="ftr">
   <div class="wrap ftr__grid">
     <div>
-      <a class="logo logo--light" href="#top"><svg class="logo__mark" aria-hidden="true"><use href="#logo-mark"/></svg><span class="logo__txt" lang="en">ARAKI<br>KOUMUTEN</span></a>
+      <a class="logo logo--light" href="#top"><span class="logo__mark" aria-hidden="true"></span><span class="logo__txt" lang="en">ARAKI<br>KOUMUTEN</span></a>
       <p class="ftr__copy" lang="en">BUILDING HOMES,<br>BUILDING HAPPINESS</p>
       <p class="ftr__ja">株式会社荒木工務店 — いえづくりは、幸せづくり。</p>
     </div>
