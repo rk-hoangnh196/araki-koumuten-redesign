@@ -77,7 +77,18 @@
       if (el.dataset.count || $('[data-count]', el)) countUp($('[data-count]', el) || el);
     });
   }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
-  $$('.rv, .wr, .steps li').forEach(el => io.observe(el));
+  $$('.rv, .steps li').forEach(el => io.observe(el));
+
+  // Handwritten words start fully clipped, and a fully clipped element never reports an
+  // intersection, so watch each one's parent box and write the word in from there.
+  const wrIo = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      $$(':scope > .wr', en.target).forEach(s => s.classList.add('in'));
+      wrIo.unobserve(en.target);
+    });
+  }, { rootMargin: '0px 0px -15% 0px', threshold: 0 });
+  new Set($$('.wr').map(s => s.parentElement)).forEach(p => wrIo.observe(p));
 
   /* ---------- counters ---------- */
   function countUp(el) {
