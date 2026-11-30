@@ -55,7 +55,7 @@
   $$('[data-close]', panel).forEach(b => b.addEventListener('click', () => { closeLayer(panel); menuBtn.setAttribute('aria-expanded', 'false'); }));
   $$('.panel__nav a', panel).forEach(a => a.addEventListener('click', () => { lastFocus = null; closeLayer(panel); menuBtn.setAttribute('aria-expanded', 'false'); }));
   $$('.modal').forEach(m => $$('[data-close]', m).forEach(b => b.addEventListener('click', () => closeLayer(m))));
-  $$('[data-modal]').forEach(b => b.addEventListener('click', () => openLayer($('#' + b.dataset.modal))));
+  $$('[data-modal]').forEach(b => b.addEventListener('click', (e) => { e.preventDefault(); openLayer($('#' + b.dataset.modal)); }));
   addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     const open = $('.modal.open') || $('.panel.open');
@@ -146,34 +146,27 @@
   toggle.addEventListener('click', () => {
     const all = worksSec.classList.toggle('is-all');
     toggle.setAttribute('aria-expanded', String(all));
-    $('span', toggle).textContent = all ? 'SHOW LESS' : 'ALL WORKS';
+    $('span', toggle).textContent = all ? 'SHOW LESS' : 'VIEW ALL WORKS';
     if (all) $$('.works__more', list).forEach(li => li.classList.add('in'));
     else list.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
   });
 
-  // floating preview that trails the pointer
-  const float = $('#worksFloat');
-  const fImg = $('img', float);
-  let fx = 0, fy = 0, tx = 0, ty = 0, raf = 0;
-  const loop = () => {
-    fx += (tx - fx) * .14; fy += (ty - fy) * .14;
-    float.style.transform = `translate3d(${fx - 150}px, ${fy - 112}px, 0)`;
-    raf = Math.abs(tx - fx) + Math.abs(ty - fy) > .3 ? requestAnimationFrame(loop) : 0;
+  // tilted photo card: the hovered (or focused) title turns dark and swaps the photo
+  const cardImgs = $$('#worksCard img');
+  const cap = $('#worksCap');
+  let wOn = -1;
+  const setWork = (i) => {
+    if (i === wOn) return;
+    wOn = i;
+    items.forEach((li, k) => li.classList.toggle('is-on', k === i));
+    cardImgs.forEach((im, k) => im.classList.toggle('is-on', k === i));
+    cap.innerHTML = `<span>${WORKS[i].ja}</span><i>${WORKS[i].cat.split(' — ')[1]}</i>`;
   };
-  list.addEventListener('pointermove', (e) => {
-    if (!finePointer.matches) return;
-    tx = e.clientX + 40; ty = e.clientY;
-    if (!float.classList.contains('on')) { fx = tx; fy = ty; }
-    if (!raf) raf = requestAnimationFrame(loop);
+  $$('button', list).forEach((b, k) => {
+    b.addEventListener('pointerenter', () => { if (finePointer.matches) setWork(k); });
+    b.addEventListener('focus', () => setWork(k));
   });
-  $$('button', list).forEach(b => {
-    b.addEventListener('pointerenter', () => {
-      if (!finePointer.matches) return;
-      fImg.src = $('img', b).src;
-      float.classList.add('on');
-    });
-  });
-  list.addEventListener('pointerleave', () => float.classList.remove('on'));
+  setWork(0);
 
   // modal
   const wm = $('#workModal');
@@ -192,7 +185,6 @@
     $('#workCount').textContent = `${String(v.indexOf(i) + 1).padStart(2, '0')} / ${String(v.length).padStart(2, '0')}`;
   };
   $$('button', list).forEach(b => b.addEventListener('click', () => {
-    float.classList.remove('on');
     showWork(+b.dataset.work);
     openLayer(wm);
   }));
@@ -252,6 +244,7 @@
   /* ---------- feedback slider ---------- */
   const vItems = $$('.voice__item');
   const vDots = $$('#voiceDots button');
+  const vPics = $$('.voice__stack img');
   let vCur = 0, vTimer = 0;
   const vShow = (i) => {
     i = (i + vItems.length) % vItems.length;
@@ -262,6 +255,7 @@
     setTimeout(() => prev.classList.remove('is-out'), 900);
     vCur = i;
     vItems[i].classList.add('is-on');
+    vPics.forEach((im, k) => im.classList.toggle('is-on', k === i));
     vDots.forEach((d, k) => d.setAttribute('aria-selected', String(k === i)));
   };
   const vPlay = () => { clearInterval(vTimer); if (!reduce) vTimer = setInterval(() => vShow(vCur + 1), 6500); };
@@ -278,6 +272,28 @@
     vx = null;
   });
   vPlay();
+
+  /* ---------- GET IN TOUCH (letters, cursor, sketch) ---------- */
+  const touch = $('#contact');
+  const word = $('.touch__word');
+  word.innerHTML = [...word.textContent].map((c, i) => c === ' ' ? '<span class="sp"> </span>' : `<span class="ch" style="--i:${i}">${c}</span>`).join('');
+  $$('.touch__sketch .sk-house path').forEach(pth => pth.setAttribute('pathLength', '1'));
+  new IntersectionObserver((en, obs) => {
+    if (en[0].isIntersecting) { touch.classList.add('in'); obs.disconnect(); }
+  }, { threshold: .25 }).observe(touch);
+  const tc = $('#touchCursor');
+  const big = $('.touch__big');
+  const sketch = $('.touch__sketch svg');
+  big.addEventListener('pointerenter', () => { if (finePointer.matches) tc.classList.add('on'); });
+  big.addEventListener('pointerleave', () => tc.classList.remove('on'));
+  touch.addEventListener('pointermove', (e) => {
+    if (!finePointer.matches) return;
+    tc.style.translate = `${e.clientX}px ${e.clientY}px`;
+    if (reduce) return;
+    const r = touch.getBoundingClientRect();
+    const dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5;
+    sketch.style.translate = `${(-dx * 26).toFixed(1)}px ${(-dy * 18).toFixed(1)}px`;
+  });
 
   /* ---------- contact form (concept: never sends) ---------- */
   const form = $('#form');
