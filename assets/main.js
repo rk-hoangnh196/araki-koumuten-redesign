@@ -5,6 +5,30 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
 
+  /* ---------- smooth scrolling (Lenis); native scrolling when motion is reduced ---------- */
+  let lenis = null;
+  if (!reduce && window.Lenis) {
+    lenis = new Lenis({ duration: 1.2, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), wheelMultiplier: 1, touchMultiplier: 1.4 });
+    const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+  }
+  // in-page links glide through Lenis and land below the fixed header
+  const goTo = (target) => {
+    const top = target.id === 'top';
+    if (lenis) lenis.scrollTo(top ? 0 : target, { offset: top ? 0 : -76, duration: 1.4 });
+    else window.scrollTo({ top: top ? 0 : target.getBoundingClientRect().top + scrollY - 76, behavior: reduce ? 'auto' : 'smooth' });
+  };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || a.hasAttribute('data-modal') || e.defaultPrevented) return;
+    const id = a.getAttribute('href');
+    const target = id.length > 1 && document.getElementById(id.slice(1));
+    if (!target) return;
+    e.preventDefault();
+    // let a closing panel release the scroll lock first
+    requestAnimationFrame(() => goTo(target));
+  });
+
   /* ---------- hero entrance ---------- */
   const heroImgs = $$('.hero__img img');
   Promise.all(heroImgs.map(i => (i.decode ? i.decode().catch(() => {}) : null)))
@@ -35,13 +59,14 @@
     el.classList.add('open');
     el.setAttribute('aria-hidden', 'false');
     document.body.classList.add('lock');
+    if (lenis) lenis.stop();
     const f = $('button, a', el.querySelector('[role="dialog"]'));
     setTimeout(() => f && f.focus(), 60);
   };
   const closeLayer = (el) => {
     el.classList.remove('open');
     el.setAttribute('aria-hidden', 'true');
-    if (!$('.panel.open, .modal.open')) document.body.classList.remove('lock');
+    if (!$('.panel.open, .modal.open')) { document.body.classList.remove('lock'); if (lenis) lenis.start(); }
     if (lastFocus) lastFocus.focus({ preventScroll: true });
   };
   const panel = $('#panel');
@@ -143,6 +168,7 @@
     toggle.setAttribute('aria-expanded', String(all));
     $('span', toggle).textContent = all ? 'SHOW LESS' : 'VIEW ALL WORKS';
     if (all) $$('.works__more', list).forEach(li => li.classList.add('in'));
+    else if (lenis) lenis.scrollTo(list, { offset: -120, duration: 1 });
     else list.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
   });
 

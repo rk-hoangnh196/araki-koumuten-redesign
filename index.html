@@ -68,7 +68,7 @@
 <!-- SIDE PANEL -->
 <div class="panel" id="panel" aria-hidden="true">
   <div class="panel__bg" data-close></div>
-  <aside class="panel__box" role="dialog" aria-modal="true" aria-label="メニュー">
+  <aside class="panel__box" data-lenis-prevent role="dialog" aria-modal="true" aria-label="メニュー">
     <button class="panel__close" data-close aria-label="メニューを閉じる"></button>
     <a class="logo logo--light panel__logo" href="#top"><svg class="logo__mark" aria-hidden="true"><use href="#logo-mark"/></svg><span class="logo__txt" lang="en">ARAKI<br>KOUMUTEN</span></a>
     <p class="panel__ttl" lang="en">LET'S BUILD<br>YOUR HOME<br>TOGETHER</p>
@@ -261,7 +261,7 @@
             <a class="more" href="#contact" data-modal="formModal"><span class="more__txt">CONSULT US</span><span class="arrow"></span></a>
           </div>
         </div>
-        <ul class="place__list" id="placeList" role="tablist" aria-label="リフォームする場所"></ul>
+        <ul class="place__list" id="placeList" data-lenis-prevent-touch role="tablist" aria-label="リフォームする場所"></ul>
       </div>
     </div>
   </section>
@@ -485,7 +485,7 @@
 <!-- MODALS -->
 <div class="modal" id="formModal" aria-hidden="true">
   <div class="modal__bg" data-close></div>
-  <div class="modal__box modal__box--form" role="dialog" aria-modal="true" aria-labelledby="formTtl">
+  <div class="modal__box modal__box--form" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="formTtl">
     <button class="modal__x" data-close aria-label="閉じる"></button>
     <div class="mform__side">
       <p class="script mform__script" aria-hidden="true">Contact us</p>
@@ -525,7 +525,7 @@
 
 <div class="modal" id="noticeModal" aria-hidden="true">
   <div class="modal__bg" data-close></div>
-  <div class="modal__box modal__box--txt" role="dialog" aria-modal="true" aria-labelledby="noticeTtl">
+  <div class="modal__box modal__box--txt" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="noticeTtl">
     <button class="modal__x" data-close aria-label="閉じる"></button>
     <p class="eyebrow">NOTICE — 2026.04.24</p>
     <h2 id="noticeTtl">実在する施工会社やその下請けを装った訪問営業にご注意ください</h2>
@@ -537,7 +537,7 @@
 
 <div class="modal" id="workModal" aria-hidden="true">
   <div class="modal__bg" data-close></div>
-  <div class="modal__box modal__box--work" role="dialog" aria-modal="true" aria-labelledby="workTtl">
+  <div class="modal__box modal__box--work" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="workTtl">
     <button class="modal__x" data-close aria-label="閉じる"></button>
     <figure><img id="workImg" src="assets/img/work-01.webp" alt="" width="498" height="374"></figure>
     <div class="modal__work-txt">
@@ -550,6 +550,7 @@
   </div>
 </div>
 
+<script src="assets/vendor/lenis.min.js" defer></script>
 <script src="assets/main.js" defer></script>
 </body>
 </html>
